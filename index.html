@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Portal Window</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --logo-width: 100px;
+            --logo-height: 100px;
+        }
+
+        .h-screen-full {
+            
+            min-height: 100vh;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        #logo-container {
+            width: var(--logo-width);
+            height: var(--logo-height);
+            filter: drop-shadow(0 0px 4px rgba(0, 0, 0, 0.15));
+        }
+
+        .cta-button {
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 15px rgba(52, 211, 163, 0.4);
+        }
+        .cta-button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(52, 211, 163, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="relative h-screen-full overflow-hidden">
+        <header id="logo-area" class="absolute inset-0 z-10 p-4 sm:p-6 pointer-events-none">
+            <div 
+                id="logo-container" 
+                class="absolute 
+                       top-4 left-4 
+                       sm:top-6 sm:left-6 
+                       bg-white rounded-xl border border-gray-200 
+                       transition-all duration-300">
+                <img 
+                    src="Assets/newlogo-removebg-preview .png" 
+                    alt="Institution Logo" 
+                    class="w-full h-full object-cover rounded-xl"
+                    onerror="this.onerror=null;this.src='https://placehold.co/100x100/ef4444/ffffff?text=Error'"
+                >
+            </div>
+        </header>
+        <main class="w-full h-screen-full flex items-center justify-center p-4">
+            <div class="max-w-xl text-center bg-white p-8 sm:p-12 rounded-3xl shadow-2xl border-t-8 border-teal-500">
+                
+                <div class="text-teal-500 text-6xl mb-4">
+                    &#128220;
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4 leading-snug">
+                    Ready to Begin Your Assessment?
+                </h1>
+                
+                <p class="text-md text-gray-600 mb-8">
+                    Please ensure you are in a quiet environment with a stable internet connection. Click the button below to start your exam.
+                </p>
+
+                <button 
+                    id="start-exam-button"
+                    onclick="startExam('https://docs.google.com/forms/d/e/1FAIpQLScshpgN7Y6g5MNL5Qfd83nDMg-OkWnIHFqfuiI-cWyOciCkOA/viewform?usp=header')" 
+                    class="cta-button inline-block w-full sm:w-auto 
+                           bg-teal-500 text-white font-bold text-xl 
+                           py-4 px-12 rounded-xl 
+                           hover:bg-teal-600"
+                    type="button"
+                >
+                    Start Exam Now
+                </button>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        function startExam(url) {
+            window.location.href = url;
+        }
+        (function() {
+            var btn = document.getElementById('start-exam-button');
+            if (btn && !btn.__wired) {
+                btn.__wired = true;
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    startExam('https://docs.google.com/forms/d/e/1FAIpQLScshpgN7Y6g5MNL5Qfd83nDMg-OkWnIHFqfuiI-cWyOciCkOA/viewform?usp=header');
+                });
+            }
+        })();
+    </script>
+
+</body>
+</html>
